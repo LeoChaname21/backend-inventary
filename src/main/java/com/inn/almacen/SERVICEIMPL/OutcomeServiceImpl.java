@@ -190,7 +190,7 @@ public class OutcomeServiceImpl implements OutcomeService {
     }
 
     private Boolean validateSign(String fileName){
-        String ruta=Paths.get("app", "templates","auths") + File.separator;
+        String ruta=Paths.get("templates","auths") + File.separator;
         fileName=fileName+".png";
         Path filePath = Paths.get(ruta, fileName);
         if (!Files.exists(filePath)){
@@ -222,7 +222,7 @@ public class OutcomeServiceImpl implements OutcomeService {
     private String createJGuia(Outcome outcome) {
         List<RemisionWrapper> outcomeRemi=new ArrayList<>();
         Map<String, Object> parameters=new HashMap<>();
-        parameters.put("REPORT_DIR", Paths.get("app", "templates") + File.separator);
+        parameters.put("REPORT_DIR", Paths.get( "templates") + File.separator);
         parameters.put("outcomeId",kardexId("",outcome.getId()));
         parameters.put("outcomeFecha",String.valueOf(outcome.getFecha()));
         parameters.put("outcomeFactura",outcome.getFactura());
@@ -235,7 +235,7 @@ public class OutcomeServiceImpl implements OutcomeService {
         if(outcome.getEstado()){
             LocalDate currentDate = LocalDate.now();
             parameters.put("fechaRecojo",String.valueOf(currentDate));
-            parameters.put("REPORT_AUTH",Paths.get("app","templates","auths",outcome.getUserAuth().getNombre()+".png") + File.separator);
+            parameters.put("REPORT_AUTH",Paths.get("templates","auths",outcome.getUserAuth().getNombre()+".png") + File.separator);
             doc="remisionAuth.jrxml";
         }else{
             parameters.put("fechaRecojo","--/--/--");
@@ -252,9 +252,9 @@ public class OutcomeServiceImpl implements OutcomeService {
         parameters.put("remisionWrapper",OrderDataSource);
         try {
             String outcomeId=kardexId("S",outcome.getId());
-            String ruta = Paths.get(Paths.get("app","templates", "orders").toString(), outcomeId + ".pdf").toString();
+            String ruta = Paths.get(Paths.get("templates", "orders").toString(), outcomeId + ".pdf").toString();
             createEmptyPDF(ruta);
-            JasperReport report= JasperCompileManager.compileReport(Paths.get(Paths.get("app", "templates", "report").toString(),doc).toString());
+            JasperReport report= JasperCompileManager.compileReport(Paths.get(Paths.get("templates", "report").toString(),doc).toString());
             JasperPrint print= JasperFillManager.fillReport(report, parameters, new JREmptyDataSource());
             JasperExportManager.exportReportToPdfFile(print,ruta);
             Map<String, String> arch=new HashMap<>();
