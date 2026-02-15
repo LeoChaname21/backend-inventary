@@ -26,5 +26,8 @@ COPY --from=builder /app/target/*.jar app.jar
 # Expose the port the app will run on
 EXPOSE 8080
 
+# Crear carpeta
+COPY --from=builder /app/src/main/resources/templates /app/templates
+
 # Command to run the application
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -58,8 +58,8 @@ public class ArchivesServicesImpl implements ArchivesService {
     public ResponseEntity<Resource> descargarPDF(String kardexId) {
         try {
             log.info("Estamos entrando a descargar pdf");
-            Path rutaArchivo = Paths.get("data", "orders", kardexId + ".pdf");
-
+            //Path rutaArchivo = Paths.get("data", "orders", kardexId + ".pdf");
+            Path rutaArchivo = Paths.get("app", "templates","orders", kardexId + ".pdf");
             if (!Files.exists(rutaArchivo)){
                 log.info("no encuentra la ruta");
                 return ResponseEntity.notFound().build();

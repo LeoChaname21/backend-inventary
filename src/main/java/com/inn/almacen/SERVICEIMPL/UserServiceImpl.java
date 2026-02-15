@@ -113,7 +113,7 @@ public class UserServiceImpl implements UserService {
                 if (sign.isEmpty()) return AlmacenUtils.getResponseEntity("EL ARCHIVO DE FIRMA SE ENCUENTRA VACÍO.", HttpStatus.BAD_REQUEST);
                 if (!sign.getContentType().equals("image/png")) return AlmacenUtils.getResponseEntity("SOLO SE PERMITEN ARCHIVOS EN FORMATO PNG.", HttpStatus.BAD_REQUEST);
 
-                String ruta=Paths.get("src", "main", "resources", "templates","auths") + File.separator;
+                String ruta=Paths.get("app", "templates","auths") + File.separator;
                 String fileName = renombrar(sign.getOriginalFilename());
                 Path filePath = Paths.get(ruta, fileName);
 
@@ -134,7 +134,7 @@ public class UserServiceImpl implements UserService {
         try {
             if(!jwtFilter.isSuperAdmin()) return AlmacenUtils.getResponseEntity(AlmacenConstants.ACCESO_NO_AUTORIZADO, HttpStatus.UNAUTHORIZED);
             nombre=nombre+".png";
-            String ruta=Paths.get("src", "main", "resources", "templates","auths") + File.separator;
+            String ruta=Paths.get("app", "templates","auths") + File.separator;
             Path filePath = Paths.get(ruta, nombre);
             if (Files.notExists(filePath)) return AlmacenUtils.getResponseEntity("FIRMA NO ENCONTRADA", HttpStatus.NOT_FOUND);
             Files.delete(filePath);

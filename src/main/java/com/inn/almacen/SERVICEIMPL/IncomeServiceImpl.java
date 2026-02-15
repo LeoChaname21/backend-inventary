@@ -192,7 +192,7 @@ public class IncomeServiceImpl implements IncomeService {
     }
 
     private Boolean validateSign(String fileName){
-        String ruta=Paths.get("src", "main", "resources", "templates","auths") + File.separator;
+        String ruta=Paths.get("app", "templates","auths") + File.separator;
         fileName=fileName+".png";
         Path filePath = Paths.get(ruta, fileName);
         if (!Files.exists(filePath)){
@@ -259,7 +259,7 @@ public class IncomeServiceImpl implements IncomeService {
         Float total=Float.parseFloat(String.format(Locale.US,"%.2f", subtotal+igv));
 
         Map<String, Object> parameters=new HashMap<>();
-        parameters.put("REPORT_DIR", Paths.get("src", "main", "resources", "templates") + File.separator);
+        parameters.put("REPORT_DIR", Paths.get("app", "templates") + File.separator);
         parameters.put("incomeId", kardexId("", income.getId()));
         parameters.put("incomeFecha",String.valueOf(income.getFecha()));
         parameters.put("supplierRazonSocial",String.valueOf(incomeDetail.getProduct().getSupplier().getRazonSocial()));
@@ -280,13 +280,13 @@ public class IncomeServiceImpl implements IncomeService {
             String doc="orden.jrxml";
             log.info("AQUI ESTAMOS "+income.getEstado());
             if(income.getEstado()){
-                parameters.put("REPORT_AUTH",Paths.get("src","main","resources","templates","auths",income.getUserAuth().getNombre()+".png") + File.separator);
+                parameters.put("REPORT_AUTH",Paths.get("app","templates","auths",income.getUserAuth().getNombre()+".png") + File.separator);
                 doc="ordenAuth.jrxml";
             }
 
-            String ruta = Paths.get(Paths.get("data", "orders").toString(), incomeId + ".pdf").toString();
+            String ruta = Paths.get(Paths.get("app","templates", "orders").toString(), incomeId + ".pdf").toString();
             createEmptyPDF(ruta);
-            JasperReport report= JasperCompileManager.compileReport(Paths.get(Paths.get("src", "main", "resources", "templates", "report").toString(),doc).toString());
+            JasperReport report= JasperCompileManager.compileReport(Paths.get(Paths.get("app", "templates", "report").toString(),doc).toString());
             JasperPrint print= JasperFillManager.fillReport(report, parameters, new JREmptyDataSource());
             JasperExportManager.exportReportToPdfFile(print,ruta);
             Map<String, String> arch=new HashMap<>();
